@@ -4,6 +4,10 @@ terraform {
       source  = "hashicorp/aws"
       version = ">=4.28"
     }
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "~>5.0"
+    }
   }
   cloud {
     organization = "TickleThePanda"
@@ -47,6 +51,10 @@ provider "aws" {
   }
 
   alias = "us-east-1"
+}
+
+provider "cloudflare" {
+  # Authenticated via CLOUDFLARE_API_TOKEN environment variable.
 }
 
 
